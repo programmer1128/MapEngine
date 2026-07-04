@@ -31,7 +31,7 @@ public class NamedLocations {
     @Column(name = "place_type", length = 50)
     private String placeType;
 
-    // This is the critical mapping for your PostGIS column
+    // This is fopr PostGIS column
     @Column(name = "geom", nullable = false, columnDefinition = "geometry(Point,4326)")
     private Point geom;
 
