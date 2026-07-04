@@ -35,10 +35,10 @@ public class NamedLocations {
     @Column(name = "geom", nullable = false, columnDefinition = "geometry(Point,4326)")
     private Point geom;
 
-    // --- Constructors ---
+    //Constructor
     public NamedLocations() {}
 
-    // --- Getters and Setters ---
+    //Getters and Setters
     public Long getId() {
         return id;
     }
