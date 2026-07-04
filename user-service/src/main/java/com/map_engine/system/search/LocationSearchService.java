@@ -90,14 +90,7 @@ public class LocationSearchService {
             .toUriString();
 
         try {
-            String rawResponse = restTemplate.getForObject(url, String.class);
-            JsonNode root = objectMapper.readTree(rawResponse);
-
-            // Ensure we are getting the actual geometry
-            JsonNode geometryNode = root.path("routes").get(0).path("geometry");
-
-            // Build the Feature string of the format
-            return "{\"type\": \"Feature\", \"geometry\": " + geometryNode.toString() + "}";
+           return restTemplate.getForObject(url, String.class);
 
         } catch (Exception e) {
             return "{}";
