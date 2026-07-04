@@ -181,7 +181,7 @@ void CHPreprocessor::run_preprocessing()
      uint32_t contracted_count = 0;
      std::cout << "Starting contraction process\n";
 
-     // 2. The Core Lazy Loop
+     // CH Loop
      while (!pq.empty()) 
      {
          if (contracted_count >= 123700000) 
@@ -291,7 +291,7 @@ void CHPreprocessor::run_preprocessing()
              }
          }
      }
-     std::cout << "Core Clique successfully preserved. Hierarchy Complete!\n";
+     std::cout << "CH preserved.Hierarchy Complete\n";
 }
 
 std::vector<uint32_t> CHPreprocessor::get_final_ranks() 
