@@ -1,2 +1,15 @@
 data
 .gitignore
+api-gateway/**/application.yml
+user-service/**/application.yml
+
+# IDE and Editor files
+.idea/
+.vscode/
+
+# Environment variables
+.env
+
+# Build and compiled files
+routing-core/build/
+*.zip
