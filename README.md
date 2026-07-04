@@ -16,7 +16,7 @@ The system is decoupled into a highly resilient **microservice architecture**:
 
 ---
 
-## 🧠 **Core Technical Implementations**
+##  **Core Technical Implementations**
 
 ### 1. **The Parser & Graph Construction**
 To convert raw map data into a navigable graph, a custom parser is used to process massive OpenStreetMap`.pbf` files. 
@@ -50,7 +50,7 @@ The client-side application is built natively for Android using Java, ensuring t
 
 ---
 
-## 🛠️ **Tech Stack Summary**
+## **Tech Stack Summary**
 *   **Backend Core:** **C++**, **Java**, **Spring Boot**, **Spring Cloud Gateway**
 *   **Database:** **PostgreSQL**, **PostGIS**
 *   **Systems/OS:** **Linux**, **POSIX API (`mmap`)**
