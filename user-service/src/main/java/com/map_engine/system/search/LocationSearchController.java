@@ -54,7 +54,7 @@ public class LocationSearchController {
 /*
 curl -i -X GET "https://map-engine.aritra-projects.com/api/locations/search?
 query=Sakher&lat=22.5726&lon=88.3639"
--H "Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhcml0cmFfZGV2IiwiaWF0IjoxNzgyNDA5MzE0LCJleHAiOjE3ODI0MTAyMTR9.O_S_ZfK15d5DNxsQbsIDYIsM-Q8tQRLGbHleBTgpbTSc6PNEOJn70wwvDy8_GHdD6b4UuYaXGyXexQaLEaTvLg"
+-H "Authorization: Bearer "
 
  */
 /*
