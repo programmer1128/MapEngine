@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package com.map_engine.grpc;
+option java_multiple_files = true;
+option java_package = "com.map_engine.grpc.generated";
+
+service LocationStreamer {
+  // A bidirectional streaming RPC for live map updates
+  rpc StreamLocation (stream LocationUpdate) returns (stream MapTile);
+}
+
+message LocationUpdate {
+  double latitude = 1;
+  double longitude = 2;
+  string user_id = 3;
+}
+
+message MapTile {
+  bytes tile_data = 1;
+}

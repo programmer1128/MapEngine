@@ -1,0 +1,26 @@
+package com.map_engine.grpc;
+option java_multiple_files = true;
+option java_package = "com.map_engine.grpc.generated";
+
+message SearchRequest {
+  string query = 1;
+  double lat = 2;
+  double lon = 3;
+  int32 page = 4;
+}
+
+message LocationResponse {
+  string name = 1;
+  string place_type = 2;
+  double latitude = 3;
+  double longitude = 4;
+}
+
+message SearchResponse {
+  repeated LocationResponse results = 1;
+}
+
+service SearchService {
+  rpc SearchLocations (SearchRequest) returns (SearchResponse);
+}
+

@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package com.map_engine.grpc;
+option java_multiple_files = true;
+option java_package = "com.map_engine.grpc.generated";
+
+// The service definition for handling map navigation queries
+service RouteService {
+  rpc FindRoute (RouteRequest) returns (RouteResponse);
+}
+
+message Coordinate {
+  double latitude = 1;
+  double longitude = 2;
+}
+
+message RouteRequest {
+  Coordinate start = 1;
+  Coordinate destination = 2;
+  string transport_mode = 3; // e.g., "driving", "walking"
+}
+
+message RouteResponse {
+  repeated Coordinate waypoints = 1; // Array of points forming the path
+  double total_distance_meters = 2;
+  double estimated_duration_seconds = 3;
+}
