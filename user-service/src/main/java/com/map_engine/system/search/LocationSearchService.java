@@ -24,7 +24,7 @@ public class LocationSearchService {
 
     private final ObjectMapper objectMapper = new ObjectMapper();
     private final RestTemplate restTemplate = new RestTemplate();
-    private final String OSRM_URL = "http://localhost:5000/route/v1/driving/";
+    private final String cpp_URL = "http://localhost:1024";
 
     public LocationSearchService(NamedLocationRepository repository) {
         this.repository = repository;
@@ -82,9 +82,9 @@ public class LocationSearchService {
 
     public String getRouteFrom(double startLat, double startLon, double endLat, double endLon)
     {
-        // OSRM format: lon,lat;lon,lat
-        String url = String.format("%s%f,%f;%f,%f?geometries=geojson&overview=full",
-                OSRM_URL, startLon, startLat, endLon, endLat);
+        //lon,lat;lon,lat
+        String url = String.format("%s%f,%f;%f,%f",
+                cpp_URL, startLon, startLat, endLon, endLat);
 
         try {
             String rawResponse = restTemplate.getForObject(url, String.class);
@@ -93,7 +93,7 @@ public class LocationSearchService {
             // Ensure we are getting the actual geometry
             JsonNode geometryNode = root.path("routes").get(0).path("geometry");
 
-            // Build the Feature string manually to be 100% sure of the format
+            // Build the Feature string of the format
             return "{\"type\": \"Feature\", \"geometry\": " + geometryNode.toString() + "}";
 
         } catch (Exception e) {
