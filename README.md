@@ -1,8 +1,8 @@
 # 🌍 **GeoFlow: High-Performance Routing & Spatial Engine**
 
 **GeoFlow** is a full-stack, navigation engine designed to calculate optimal travel routes across massive road networks in real-time. The **entire Map Of India is currently loaded** in GeoFlow.
-By implementing contraction hierarchy graph theory algorithms and low-level memory optimizations from scratch, 
-**GeoFlow** reduces complex pathfinding queries from standard 5-second computation times down to **1 millisecond**.
+By implementing contraction hierarchy graph algorithm, 
+query times ared reduced from standard 5-10 second computation times down to **1 millisecond**.
 
 ---
 
