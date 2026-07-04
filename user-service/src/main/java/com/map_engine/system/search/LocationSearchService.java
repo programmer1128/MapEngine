@@ -83,8 +83,12 @@ public class LocationSearchService {
     public String getRouteFrom(double startLat, double startLon, double endLat, double endLon)
     {
         //lon,lat;lon,lat
-        String url = String.format("%s%f,%f;%f,%f",
-                cpp_URL, startLon, startLat, endLon, endLat);
+       String url = UriComponentsBuilder.fromHttpUrl(cpp_URL)
+            .path("/route")
+            .queryParam("start", String.format(Locale.US, "%f,%f", startLon, startLat))
+            .queryParam("end", String.format(Locale.US, "%f,%f", endLon, endLat))
+            .queryParam("optimize", "time")
+            .toUriString();
 
         try {
             String rawResponse = restTemplate.getForObject(url, String.class);
