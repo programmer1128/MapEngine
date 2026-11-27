@@ -1,0 +1,17 @@
+{
+    "app": {
+        "log": {
+            "log_path": "./"
+        },
+        "run_as_daemon": false
+    },
+    "plugins": [
+        {
+            "name": "GraphDataPlugin",
+            "dependencies": [],
+            "config": {
+                "graph_dir": "/app/parsing"
+            }
+        }
+    ]
+}
